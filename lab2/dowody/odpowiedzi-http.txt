@@ -1,0 +1,113 @@
+### 200 - Ola
+HTTP/1.1 200 OK
+Server: TwistedWeb/26.10.0
+Date: Fri, 20 Nov 2026 15:19:36 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+x-amzn-requestid: 44d87f03-f5f4-47c1-be0d-037b020290bb
+x-amzn-trace-id: 2c7ca73d-970e-41b1-9952-783a92504b77
+Content-Length: 411
+x-localstack: 2026.10.7
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Raport</title>
+  <style>
+    body { background:#1e3a8a; color:#fde68a; font-family:Georgia,serif; text-align:center; padding:3rem; }
+    h1 { font-size:3rem; }
+  </style>
+</head>
+<body>
+  <h1>Raport dla Ola</h1>
+  <p>Prosty raport o porzuconych koszykach w sklepie.</p>
+  <p>Nowe zdanie dodane później do szablonu.</p>
+</body>
+</html>
+
+### 200 - Jan
+HTTP/1.1 200 OK
+Server: TwistedWeb/26.10.0
+Date: Fri, 20 Nov 2026 15:19:36 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+x-amzn-requestid: ee462b7b-07f4-4a27-b768-0905bfc3a75a
+x-amzn-trace-id: 4fd02735-37c2-4ab3-b28f-4001b2d36706
+Content-Length: 411
+x-localstack: 2026.10.7
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Raport</title>
+  <style>
+    body { background:#1e3a8a; color:#fde68a; font-family:Georgia,serif; text-align:center; padding:3rem; }
+    h1 { font-size:3rem; }
+  </style>
+</head>
+<body>
+  <h1>Raport dla Jan</h1>
+  <p>Prosty raport o porzuconych koszykach w sklepie.</p>
+  <p>Nowe zdanie dodane później do szablonu.</p>
+</body>
+</html>
+
+### 400 - brak parametru
+HTTP/1.1 400 BAD REQUEST
+Server: TwistedWeb/26.10.0
+Date: Fri, 20 Nov 2026 15:19:36 GMT
+Content-Type: text/plain; charset=utf-8
+Connection: keep-alive
+x-amzn-requestid: b0cec4d7-081b-4c7f-bcf7-5da4469e7647
+x-amzn-trace-id: a753d736-57a7-40dd-a483-fe7fe691240c
+Content-Length: 43
+x-localstack: 2026.10.7
+
+Brak parametru imie. Uzyj adresu: ?imie=Ola
+### znaki specjalne
+HTTP/1.1 200 OK
+Server: TwistedWeb/26.10.0
+Date: Fri, 20 Nov 2026 15:19:37 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+x-amzn-requestid: c53423eb-dc2f-4596-bb60-9b03f1fc21fa
+x-amzn-trace-id: adf5e984-db12-4130-a546-62a1ea8384a1
+Content-Length: 428
+x-localstack: 2026.10.7
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Raport</title>
+  <style>
+    body { background:#1e3a8a; color:#fde68a; font-family:Georgia,serif; text-align:center; padding:3rem; }
+    h1 { font-size:3rem; }
+  </style>
+</head>
+<body>
+  <h1>Raport dla &lt;b&gt;X&lt;/b&gt;</h1>
+  <p>Prosty raport o porzuconych koszykach w sklepie.</p>
+  <p>Nowe zdanie dodane później do szablonu.</p>
+</body>
+</html>
+
+### szablon w S3 (nadal {{IMIE}})
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Raport</title>
+  <style>
+    body { background:#1e3a8a; color:#fde68a; font-family:Georgia,serif; text-align:center; padding:3rem; }
+    h1 { font-size:3rem; }
+  </style>
+</head>
+<body>
+  <h1>Raport dla {{IMIE}}</h1>
+  <p>Prosty raport o porzuconych koszykach w sklepie.</p>
+  <p>Nowe zdanie dodane później do szablonu.</p>
+</body>
+</html>

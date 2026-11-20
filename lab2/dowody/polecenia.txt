@@ -1,0 +1,59 @@
+# Lab 2: polecenia użyte do uruchomienia środowiska i wdrożenia
+# Buckety: raport-www (strona statyczna), raport-szablon (szablon)
+# Funkcja Lambda: raport-lambda
+
+## 1. Środowisko (LocalStack przez Docker Compose, plik compose.yaml)
+# token LocalStack jest w lokalnym pliku .env (dodanym do .gitignore)
+docker compose up -d
+docker ps
+curl http://localhost:4566/_localstack/health
+
+export MSYS_NO_PATHCONV=1
+export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+export AWS_ENDPOINT_URL=http://localhost:4566
+
+## 2. Strona statyczna w S3 (pliki: www/index.html, www/style.css, policy.json)
+aws s3 mb s3://raport-www
+aws s3 cp www/ s3://raport-www/ --recursive
+aws s3 website s3://raport-www --index-document index.html
+aws s3api put-bucket-policy --bucket raport-www --policy file://policy.json
+# adres: http://raport-www.s3-website.localhost.localstack.cloud:4566
+
+# zmiana zdania w HTML i ponowne wysłanie pliku
+sed -i 's/Prosty raport o porzuconych koszykach w sklepie./Zaktualizowany raport: opublikowano nową wersję strony./' www/index.html
+aws s3 cp www/index.html s3://raport-www/index.html
+
+## 3. Lambda z szablonem (pliki: template.html, lambda/lambda_function.py)
+aws s3 mb s3://raport-szablon
+aws s3 cp template.html s3://raport-szablon/template.html
+
+powershell -Command "Compress-Archive -Path lambda/lambda_function.py -DestinationPath function.zip -Force"
+
+aws lambda create-function \
+  --function-name raport-lambda \
+  --runtime python3.12 \
+  --handler lambda_function.handler \
+  --zip-file fileb://function.zip \
+  --role arn:aws:iam::000000000000:role/lambda-role \
+  --environment "Variables={BUCKET=raport-szablon,KEY=template.html}"
+
+aws lambda wait function-active-v2 --function-name raport-lambda
+
+aws lambda create-function-url-config --function-name raport-lambda --auth-type NONE
+aws lambda add-permission --function-name raport-lambda --statement-id url \
+  --action lambda:InvokeFunctionUrl --principal "*" --function-url-auth-type NONE
+
+URL=$(aws lambda get-function-url-config --function-name raport-lambda --query FunctionUrl --output text)
+echo $URL
+
+## 4. Testy
+curl -i "${URL}?imie=Ola"
+curl -i "${URL}?imie=Jan"
+curl -i "${URL}"
+curl -i "${URL}?imie=%3Cb%3EX%3C/b%3E"
+
+## 5. Zmiana szablonu bez ponownego wdrażania funkcji
+sed -i 's|<p>Prosty raport o porzuconych koszykach w sklepie.</p>|<p>Prosty raport o porzuconych koszykach w sklepie.</p>\n  <p>Nowe zdanie dodane później do szablonu.</p>|' template.html
+aws s3 cp template.html s3://raport-szablon/template.html
+curl -i "${URL}?imie=Ola"
+aws s3 cp s3://raport-szablon/template.html - | grep IMIE
