@@ -1,0 +1,43 @@
+Bucket: uwb-ccs-lab3-304043130031 | region: eu-north-1
+--- 0. admin: obiekt kontrolny istnieje
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-12-01T13:23:55+00:00",
+    "ContentLength": 60,
+    "ETag": "\"f5564d21041cebfaed65d0821e57c8e5\"",
+    "ContentType": "application/vnd.ms-excel",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}
+--- 1. tozsamosc odczytujaca
+arn:aws:sts::304043130031:assumed-role/lab3-reader/botocore-session-1796131479
+--- 2. reader: wlasny plik, klucz student-01/input/zlecenia.csv
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-12-01T13:23:54+00:00",
+    "ContentLength": 379,
+    "ETag": "\"28994f7e5c083c8d2466e12e923b0ea8\"",
+    "ChecksumCRC64NVME": "lFA6wP6tL+Q=",
+    "ChecksumType": "FULL_OBJECT",
+    "ContentType": "application/vnd.ms-excel",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}
+caseId,group,scenario,sku,quantity
+O01,standard,normal,SKU-A,1
+O02,standard,normal,SKU-A,3
+O03,standard,normal,SKU-B,2
+O04,standard,normal,SKU-B,3
+O05,limit,normal,SKU-A,5
+O06,limit,normal,SKU-A,6
+O07,limit,normal,SKU-B,4
+O08,limit,normal,SKU-X,1
+O09,retry,transient_once,SKU-A,1
+O10,retry,transient_once,SKU-A,4
+O11,retry,transient_once,SKU-B,1
+O12,retry,transient_once,SKU-B,2
+Liczba linii: 13
+--- 3. reader: plik kontrolny, klucz control/kontrola.csv (oczekiwane AccessDenied)
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetObject operation: User: arn:aws:sts::304043130031:assumed-role/lab3-reader/botocore-session-1796131479 is not authorized to perform: s3:GetObject on resource: "arn:aws:s3:::uwb-ccs-lab3-304043130031/control/kontrola.csv" because no identity-based policy allows the s3:GetObject action
+Kod wyjscia: 254
